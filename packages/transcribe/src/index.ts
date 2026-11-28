@@ -5,6 +5,14 @@
  * - `local`: a downloaded model run on this machine (nothing leaves it).
  * - every other kind: the audio is sent to that provider with the user's key.
  *
+ * On this machine, downloading the model once if it is missing (the full
+ * script, with progress and Ctrl+C, is `examples/transcribe-file.mjs`):
+ *
+ * ```js
+ * if (!modelStatus("english-fast").installed) await downloadModel("english-fast", { onProgress });
+ * const { segments, gaps } = await transcribe("talk.mp4", { kind: "local", model: "english-fast" });
+ * ```
+ *
  * Nothing here logs. Errors name the provider and HTTP status, never a key,
  * a response body or transcript text.
  */
